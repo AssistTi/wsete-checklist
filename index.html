@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Checklist de Veículos | W Sete</title>
+  <style>
+    :root{--bg:#07111f;--card:#101e30;--card2:#14263b;--line:#263b54;--text:#f5f8fc;--muted:#9eb0c5;--blue:#12a8e0;--orange:#ff7a21;--green:#24c875;--red:#ff6577}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,#12314b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{width:min(1180px,calc(100% - 28px));margin:auto;padding:34px 0 70px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--blue),#087bb9);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 10px 30px #0ba9dc38}.eyebrow{margin:0 0 5px;color:var(--orange);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.09em}h1{font-size:clamp(25px,4vw,40px);line-height:1.05;margin:0}.subtitle{color:var(--muted);margin:9px 0 0;font-size:15px}
+    .date{color:var(--muted);font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:17px}.stat small{color:var(--muted);font-weight:700}.stat strong{display:block;font-size:27px;margin-top:4px}.stat.done strong{color:var(--green)}
+    .progress-shell{background:#030a13;border:1px solid var(--line);height:13px;border-radius:99px;overflow:hidden;margin:0 0 20px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px;transition:.25s}
+    .toolbar{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;background:#0b1727;border:1px solid var(--line);border-radius:18px;padding:12px;position:sticky;top:10px;z-index:5;box-shadow:0 14px 40px #0005}.search{position:relative}.search input{width:100%;height:46px;background:#07111f;border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:16px;padding:0 16px 0 44px;outline:none}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #12a8e024}.search span{position:absolute;left:15px;top:12px;font-size:19px}.btn{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 17px;background:var(--card2);color:var(--text);font-weight:800;cursor:pointer}.btn:hover{border-color:var(--blue)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#00111c}.btn.danger{color:#ffb5bf}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:9px 14px;font-weight:800;cursor:pointer}.chip.active{background:var(--blue);border-color:var(--blue);color:#00111c}
+    .list{display:grid;gap:10px}.vehicle{display:grid;grid-template-columns:48px minmax(220px,1fr) 120px 140px 112px 44px;align-items:center;gap:14px;background:linear-gradient(145deg,#102137,#0c192a);border:1px solid var(--line);border-radius:17px;padding:14px 16px;transition:.2s}.vehicle:hover{transform:translateY(-1px);border-color:#3d5874}.vehicle.checked{opacity:.62;background:#0a1720}.vehicle.checked .name{text-decoration:line-through}.check{appearance:none;width:30px;height:30px;border:2px solid #4a617b;border-radius:9px;cursor:pointer;display:grid;place-content:center}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:'✓';color:#042013;font-size:21px;font-weight:1000}.name{font-weight:900;font-size:16px}.meta{display:none;color:var(--muted);font-size:13px;margin-top:6px}.label{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}.plate{font-weight:900;letter-spacing:.08em}.price{font-weight:900;font-size:16px}.ipva{display:inline-flex;align-items:center;gap:6px;color:#75eaae;font-weight:900}.ipva.pending{color:#ffca72}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.pending .dot{background:#ffad32}.edit{width:40px;height:40px;border:1px solid var(--line);background:#172a41;color:#fff;border-radius:11px;cursor:pointer;font-size:17px}.empty{text-align:center;color:var(--muted);padding:50px 20px;border:1px dashed var(--line);border-radius:18px}.foot{color:var(--muted);text-align:center;font-size:13px;margin-top:24px}
+    dialog{width:min(520px,calc(100% - 24px));border:1px solid var(--line);border-radius:22px;background:#0d1b2d;color:var(--text);padding:0;box-shadow:0 30px 90px #000b}dialog::backdrop{background:#020812c7;backdrop-filter:blur(5px)}.modalHead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}.modalHead h2{margin:0;font-size:22px}.close{border:0;background:transparent;color:var(--muted);font-size:27px;cursor:pointer}.form{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted);font-weight:800}.field input,.field select{width:100%;height:46px;border-radius:11px;border:1px solid var(--line);background:#07111f;color:var(--text);padding:0 13px;font-size:16px;outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}.modalActions{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin-top:5px}.modalActions .right{display:flex;gap:10px}.hidden{display:none!important}
+    @media(max-width:760px){.wrap{width:min(100% - 18px,1180px);padding-top:20px}.top{display:block}.date{display:inline-block;margin-top:15px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.toolbar{grid-template-columns:1fr 52px 52px 52px}.btn{font-size:0;padding:0}.btn:before{font-size:18px}.btn.add:before{content:'＋'}.btn.print:before{content:'🖨️'}.btn.danger:before{content:'↺'}.vehicle{grid-template-columns:40px 1fr auto 40px;padding:14px 12px;gap:8px}.vehicle .plateBox,.vehicle .ipvaBox{display:none}.meta{display:block}.priceBox{text-align:right}.price{font-size:15px}.label{font-size:10px}.filters{overflow:auto;flex-wrap:nowrap;padding-bottom:3px}.chip{white-space:nowrap}.logo{width:44px;height:44px}.form{grid-template-columns:1fr}.field.full,.modalActions{grid-column:1}.modalActions{align-items:center}}
+    @media print{body{background:#fff;color:#111}.wrap{width:100%;padding:0}.toolbar,.filters,.progress-shell,.foot{display:none}.top{margin-bottom:12px}.logo{box-shadow:none}.subtitle,.date,.stat small,.label{color:#555}.stats{margin:10px 0}.stat{background:#fff;border-color:#bbb}.vehicle{break-inside:avoid;background:#fff;border-color:#ccc;color:#111;padding:9px}.list{gap:5px}.check{border-color:#555}.vehicle.checked{opacity:1;background:#edf9f2}}
+  [hidden]{display:none!important}.modalActions .btn{font-size:14px;padding:0 12px}.modalActions .btn:before{content:none}.edit{width:auto;padding:0 8px;font-size:14px}.vehicle{grid-template-columns:40px minmax(0,1fr) 105px 120px 110px 68px}.name{overflow-wrap:anywhere}@media(max-width:760px){.toolbar{grid-template-columns: minmax(0,1fr) auto auto auto}.toolbar .add{font-size:14px;padding:0 8px}.toolbar .add:before{content:none}.vehicle{grid-template-columns:32px minmax(0,1fr) auto}.vehicle .edit{grid-column:2/-1;justify-self:end}.toolbar .print,.toolbar #reset{width:38px}} @media print{#sync,#signin,#import,.edit{display:none}} </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand"><div class="logo">W7</div><div><p class="eyebrow">W Sete Multimarcas</p><h1>Checklist de veículos</h1><p class="subtitle">Marque cada veículo depois de conferir as informações.</p></div></div><div class="date" id="today"></div></header>
+    <section class="stats"><div class="stat"><small>Total</small><strong id="total">0</strong></div><div class="stat done"><small>Conferidos</small><strong id="done">0</strong></div><div class="stat"><small>Pendentes</small><strong id="pending">0</strong></div></section>
+    <div class="progress-shell"><div class="progress" id="progress"></div></div>
+    <div class="toolbar"><label class="search"><span>⌕</span><input id="search" placeholder="Buscar veículo ou placa"></label><button class="btn primary add" id="add" hidden>+ Adicionar carro</button><button class="btn print" onclick="window.print()">Imprimir</button><button class="btn danger" id="reset" hidden>Limpar</button></div>
+    <p id="sync" role="status">Carregando estoque online…</p><p><a id="signin" href="#login" style="color:#72dcff">Entrar para editar</a> <button id="logout" type="button" hidden>Sair</button></p><div class="filters"><button class="chip active" data-filter="all">Todos</button><button class="chip" data-filter="pending">Pendentes</button><button class="chip" data-filter="done">Conferidos</button><button class="chip" data-filter="2026">Ano 2026</button><button class="chip" data-filter="2025">Ano 2025</button><button class="chip" data-filter="2024">Ano 2024</button></div>
+    <section class="list" id="list"></section>
+    <p class="foot">Estoque e conferências compartilhados online.</p>
+  </main>
+  <dialog id="vehicleModal">
+    <div class="modalHead"><h2 id="modalTitle">Adicionar veículo</h2><button class="close" type="button" id="closeModal">×</button></div>
+    <form class="form" id="vehicleForm">
+      <div class="field full"><label for="vehicleName">Veículo</label><input id="vehicleName" required placeholder="Ex.: S10 WT 2.5 Diesel Manual"></div>
+      <div class="field"><label for="vehicleYear">Ano</label><input id="vehicleYear" inputmode="numeric" maxlength="4" placeholder="2025"></div>
+      <div class="field"><label for="vehiclePlate">Placa</label><input id="vehiclePlate" required maxlength="8" placeholder="ABC 1D23"></div>
+      <div class="field"><label for="vehiclePrice">Valor</label><input id="vehiclePrice" required inputmode="numeric" placeholder="189900"></div>
+      <div class="field"><label for="vehicleIpva">IPVA 2026</label><select id="vehicleIpva"><option value="Pago">Pago</option><option value="Pendente">Pendente</option></select></div>
+      <div class="modalActions"><button class="btn danger hidden" type="button" id="deleteVehicle">Excluir</button><div class="right"><button class="btn" type="button" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Salvar</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="loginModal"><div class="modalHead"><h2>Área de edição</h2><button id="closeLogin" class="close" type="button" aria-label="Fechar">×</button></div><form class="form" id="loginForm"><div class="field full"><label for="loginEmail">E-mail</label><input type="email" id="loginEmail" autocomplete="username" required></div><div class="field full"><label for="loginPassword">Senha</label><input type="password" id="loginPassword" autocomplete="current-password" required minlength="8"></div><p class="field full" id="authMessage" role="status"></p><div class="modalActions"><button type="submit" class="btn primary" value="login">Entrar</button><button type="submit" class="btn" value="signup">Primeiro acesso</button></div></form></dialog>
+  <script>const $ = s=>document.querySelector(s);
+const modal=$('#vehicleModal'), form=$('#vehicleForm');
+let vehicles=[], saved=new Set(), revision=0, editor=false, busy=false, ready=false, filter='all', editing=-1;
+const id=v=>v[2]+'-'+v[1];
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const normalize=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+const status=s=>$('#sync').textContent=s;
+function render(){
+  const q=normalize($('#search').value.trim());
+  const rows=vehicles.map((v,i)=>({v,i})).filter(({v})=>{
+    const marked=saved.has(id(v));
+    return normalize(v.slice(0,3).join(' ')).includes(q) && (filter==='all'||filter===v[1]||(filter==='done'&&marked)||(filter==='pending'&&!marked));
+  });
+  $('#add').hidden=$('#reset').hidden=!editor;
+  $('#add').disabled=$('#reset').disabled=busy;
+  $('#signin').hidden=editor||!ready;
+  $('#logout').hidden=!editor;
+  $('#total').textContent=vehicles.length;
+  $('#done').textContent=saved.size;
+  $('#pending').textContent=vehicles.length-saved.size;
+  $('#progress').style.width=(vehicles.length?saved.size/vehicles.length*100:0)+'%';
+  $('#list').innerHTML=rows.map(({v,i})=>{
+    const [name,year,plate]=v.map(escapeHTML), checked=saved.has(id(v)), paid=v[4]==='Pago';
+    return `<article class="vehicle ${checked?'checked':''}"><input class="check" type="checkbox" data-mark="${i}" aria-label="Conferido: ${name}" ${checked?'checked':''} ${!editor||busy?'disabled':''}><div><div class="name">${name}${year?' - ANO '+year:''}</div><div class="meta">Placa: ${plate} · IPVA 2026 ${paid?'pago':'pendente'}</div></div><div class="plateBox"><span class="label">Placa</span><span class="plate">${plate}</span></div><div class="priceBox"><span class="label">Valor</span><span class="price">${money(v[3])}</span></div><div class="ipvaBox"><span class="label">IPVA 2026</span><span class="ipva ${paid?'':'pending'}">${paid?'Pago':'Pendente'}</span></div>${editor?`<button class="edit" type="button" data-edit="${i}" ${busy?'disabled':''}>Editar</button>`:''}</article>`;
+  }).join('')||'<div class="empty">Nenhum veículo para mostrar.</div>';
+}
+async function refresh(){
+  if(busy||modal.open) return;
+  try{
+    const data=await readOnline();
+    if(busy||modal.open||data.revision<revision) return;
+    if(!ready||data.revision!==revision||editor!==data.editor){
+      ({vehicles,revision,editor}=data); saved=new Set(data.saved); ready=true;render();
+    }
+    status(editor?'Estoque online. Você pode editar e marcar como conferido.':'Estoque online. Somente a conta responsável pode editar.');
+  }catch{status('Não consegui atualizar o estoque. Vou tentar de novo em instantes.')}
+}
+async function commit(next,marks,onSuccess){
+  if(busy||!editor)return;
+  busy=true;render();status('Salvando online…');
+  const controls=[...form.querySelectorAll('button,input,select')];controls.forEach(e=>e.disabled=true);
+  try{
+    const data=await saveOnline(next,marks);
+    revision=data.revision;vehicles=next;saved=marks;
+    onSuccess?.();status('Alterações salvas online.');
+  }catch(e){const msg=e.message||'Não foi possível salvar.';status(msg);if(modal.open)alert(msg)}
+  finally{busy=false;controls.forEach(e=>e.disabled=false);render()}
+}
+function open(i=-1){
+  editing=i;
+  const v=vehicles[i]||['','','','','Pago'];
+  $('#modalTitle').textContent=i<0?'Adicionar veículo':'Editar veículo';
+  ['Name','Year','Plate','Price','Ipva'].forEach((k,j)=>$('#vehicle'+k).value=v[j]);
+  $('#vehiclePlate').maxLength=11;
+  $('#deleteVehicle').classList.toggle('hidden',i<0);
+  modal.showModal();
+}
+$('#list').addEventListener('click',e=>{if(e.target.dataset.edit!==undefined)open(Number(e.target.dataset.edit));});
+$('#list').addEventListener('change',e=>{
+  if(e.target.dataset.mark===undefined)return;
+  const marks=new Set(saved), k=id(vehicles[Number(e.target.dataset.mark)]);
+  e.target.checked?marks.add(k):marks.delete(k);commit(vehicles,marks);
+});
+form.onsubmit=e=>{
+  e.preventDefault();
+  const [name,year,plateText,rawPrice,ipva]=['Name','Year','Plate','Price','Ipva'].map(k=>$('#vehicle'+k).value.trim());
+  const cleanPlate=plateText.toUpperCase().replace(/[ -]/g,'');
+  const plate=cleanPlate==='ACONFIRMAR'?'A CONFIRMAR':cleanPlate.slice(0,3)+' '+cleanPlate.slice(3);
+  const raw=rawPrice.replace(/^R\$\s*/i,'');
+  const price=/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(raw)?Number(raw.replaceAll('.','').replace(',','.')):NaN;
+  if(!name||name.length>120||(year&&!/^\d{4}$/.test(year))||!Number.isFinite(price)||price<=0||!(plate==='A CONFIRMAR'||/^[A-Z]{3} [0-9][A-Z0-9][0-9]{2}$/.test(plate))){
+    alert('Confira o nome, o ano, a placa e o preço. Exemplo de preço: 72.900,00.');return;
+  }
+  const next=[...vehicles], marks=new Set(saved), row=[name,year,plate,price,ipva];
+  if(next.some((v,i)=>i!==editing&&id(v)===id(row))){alert('Já existe um veículo com essa placa e ano.');return}
+  if(editing>=0){if(marks.delete(id(next[editing])))marks.add(id(row));next[editing]=row}else next.unshift(row);
+  commit(next,marks,()=>modal.close());
+};
+$('#deleteVehicle').onclick=()=>{
+  if(editing<0||!confirm('Excluir este veículo do estoque para todos?'))return;
+  const next=[...vehicles],marks=new Set(saved);marks.delete(id(next.splice(editing,1)[0]));
+  commit(next,marks,()=>modal.close());
+};
+$('#reset').onclick=()=>{if(confirm('Limpar as marcações compartilhadas de todos os carros?'))commit(vehicles,new Set())};
+$('#add').onclick=()=>open();
+$('#closeModal').onclick=$('#cancelModal').onclick=()=>modal.close();
+modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('#search').addEventListener('input',render);
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+  $('.chip.active').classList.remove('active');b.classList.add('active');filter=b.dataset.filter;render();
+});
+$('#today').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'America/Sao_Paulo'}).format(new Date());
+const api="https://unxqdamrgittcieaafub.supabase.co", publicKey="sb_publishable_5uPjpvFyPnFREhlO89g6lQ_hoQh8Yo6";
+const table='/rest/v1/wsete_checklist?id=eq.1';
+const sessionKey='wsete_admin_session';
+let session=null;
+try{session=JSON.parse(sessionStorage.getItem(sessionKey)||'null')}catch{}
+function keep(s){session=s;try{s?sessionStorage.setItem(sessionKey,JSON.stringify(s)):sessionStorage.removeItem(sessionKey)}catch{}}
+async function request(path,{method='GET',body,token,prefer}={}){
+  const headers={apikey:publicKey};
+  if(token)headers.Authorization='Bearer '+token;
+  if(body!==undefined)headers['Content-Type']='application/json';
+  if(prefer)headers.Prefer=prefer;
+  const r=await fetch(api+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
+  const data=await r.json().catch(()=>null);
+  if(!r.ok){const e=new Error(data?.msg||data?.message||'Não foi possível conectar ao estoque.');e.status=r.status;e.code=data?.error_code;throw e}
+  return data;
+}
+let refreshToken;
+async function token(){
+  if(!session)return null;
+  if(session.until>Date.now()+30000)return session.access_token;
+  if(!refreshToken)refreshToken=request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}}).then(s=>{accept(s);return s.access_token}).catch(e=>{if(e.status===400||e.status===401){keep(null);return null}throw e}).finally(()=>refreshToken=null);
+  return refreshToken;
+}
+function accept(s){keep({access_token:s.access_token,refresh_token:s.refresh_token,until:Date.now()+Number(s.expires_in)*1000})}
+const login=$('#loginModal'),loginForm=$('#loginForm');
+$('#signin').onclick=e=>{e.preventDefault();$('#authMessage').textContent='Use o e-mail autorizado da loja.';login.showModal()};
+$('#closeLogin').onclick=()=>login.close();
+login.addEventListener('close',()=>loginForm.reset());
+loginForm.onsubmit=async e=>{
+  e.preventDefault();
+  const signup=e.submitter?.value==='signup';
+  const email=$('#loginEmail').value.trim();
+  const password=$('#loginPassword').value;
+  const status=$('#authMessage');
+  const controls=Array.from(loginForm.querySelectorAll('button'));
+  controls.forEach(b=>b.disabled=true);
+  status.textContent=signup?'Enviando a confirmação…':'Entrando…';
+  try {
+    const redirect=new URL('.',location.href).href;
+    const data=await request(signup?'/auth/v1/signup?redirect_to='+encodeURIComponent(redirect):'/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
+    if(signup){status.textContent='Se o cadastro estiver disponível, você receberá um e-mail. Confirme o endereço, volte a esta página e clique em Entrar.';return}
+    const allowed=await request('/rest/v1/rpc/wsete_can_edit',{method:'POST',body:{},token:data.access_token});
+    if(allowed!==true){status.textContent='Este e-mail não tem acesso à edição.';return}
+    accept(data);login.close();await refresh();
+  }catch(e){status.textContent=e.code==='email_not_confirmed'?'Confirme seu e-mail antes de entrar.':signup?'Não consegui enviar a confirmação. Confira o e-mail e use uma senha de pelo menos 8 caracteres.':'Não consegui entrar. Confira seu e-mail e senha.'}
+  finally{controls.forEach(b=>b.disabled=false)}
+};
+$('#logout').onclick=async()=>{
+  if(busy)return;
+  const old=session?.access_token;keep(null);editor=false;render();
+  if(old) request('/auth/v1/logout?scope=local',{method:'POST',token:old}).catch(()=>{});
+  await refresh();
+};
+async function readOnline(){
+  const current=await token();
+  const [rows,allowed]=await Promise.all([request(table+'&select=revision,vehicles,saved'),
+    current?request('/rest/v1/rpc/wsete_can_edit',{method:'POST',body:{},token:current}):false]);
+  if(!Array.isArray(rows)||rows.length!==1)throw Error();
+  return {...rows[0],editor:allowed===true && Boolean(session)};
+}
+async function saveOnline(next,marks){
+  const current=await token();
+  if(!current)throw Error('Entre novamente para salvar.');
+  const rows=await request(table+'&revision=eq.'+revision+'&select=revision',{method:'PATCH',token:current,prefer:'return=representation',body:{revision:revision+1,vehicles:next,saved:[...marks]}});
+  if(!Array.isArray(rows)||rows.length!==1)throw Error('Não foi possível salvar. Atualize a página e confira seu acesso.');
+  return rows[0];
+}
+
+render();refresh();setInterval(()=>{if(!document.hidden)refresh()},20000);
+</script>
+</body>
+</html>
